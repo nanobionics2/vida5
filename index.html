@@ -1,0 +1,982 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida 5.0 — Gestão, Economia e Engenharia da Vida</title>
+  <meta name="description" content="Vida 5.0 é uma formação para projetar sua vida com ciência, estratégia, economia, decisão e aplicação prática na vida real." />
+  <style>
+    :root {
+      --bg: #071524;
+      --bg-2: #0d2238;
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --text: #f4f7fb;
+      --muted: #bfd0e4;
+      --line: rgba(255,255,255,0.12);
+      --gold: #f4c44f;
+      --gold-2: #ffd76a;
+      --teal: #1fd3c6;
+      --green: #22c55e;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --max: 1180px;
+    }* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top center, rgba(244,196,79,0.18), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(31,211,198,0.12), transparent 22%),
+    linear-gradient(180deg, #06111d 0%, #0a1d30 45%, #071524 100%);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+  width: min(var(--max), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px);
+  background: rgba(7, 21, 36, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--gold));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(31, 211, 198, 0.18);
+  color: #062034;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  border: 1px solid transparent;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  cursor: pointer;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  color: #081521;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  box-shadow: 0 16px 40px rgba(244,196,79,0.22);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.btn-whatsapp {
+  color: white;
+  background: linear-gradient(135deg, #25d366, #18b954);
+  box-shadow: 0 16px 40px rgba(37,211,102,0.2);
+}
+
+.hero {
+  padding: 56px 0 34px;
+  position: relative;
+  overflow: clip;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero-copy,
+.hero-panel,
+.card,
+.plan,
+.contact-card,
+.feature-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.hero-copy {
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: auto -120px -120px auto;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,196,79,0.24), transparent 65%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #fef3c7;
+  background: rgba(244,196,79,0.12);
+  border: 1px solid rgba(244,196,79,0.24);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 0.96;
+  margin: 18px 0 16px;
+  letter-spacing: -1.8px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.lead {
+  font-size: clamp(17px, 2vw, 21px);
+  color: var(--muted);
+  max-width: 760px;
+  margin: 0 0 22px;
+}
+
+.hero-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin: 22px 0 28px;
+}
+
+.hero-list div {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 14px 14px;
+  font-weight: 600;
+}
+
+.hero-list strong { color: var(--gold-2); }
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.micro {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.statbox {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.statbox h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.statbox p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+section {
+  padding: 26px 0;
+}
+
+.section-title {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.section-sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 820px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  padding: 22px;
+}
+
+.feature-card .icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: linear-gradient(135deg, rgba(244,196,79,0.22), rgba(31,211,198,0.18));
+  border: 1px solid rgba(255,255,255,0.10);
+  margin-bottom: 14px;
+}
+
+.feature-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.plans-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan {
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan.highlight {
+  border-color: rgba(244,196,79,0.35);
+  background: linear-gradient(180deg, rgba(244,196,79,0.14), rgba(255,255,255,0.06));
+}
+
+.plan-tag {
+  display: inline-flex;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 900;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: #ecf5ff;
+}
+
+.plan h3 {
+  margin: 16px 0 6px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.plan p.top {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.price .currency {
+  color: var(--gold-2);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.price .value {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.price .note {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.parcelamento {
+  display: inline-block;
+  margin: 0 0 16px;
+  color: #e9f7ef;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.24);
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.plan .subtitle {
+  font-weight: 800;
+  margin: 16px 0 10px;
+  color: var(--gold-2);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.plan ul {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #eff6ff;
+}
+
+.plan li span:first-child {
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.plan .btn {
+  width: 100%;
+}
+
+.compare-card,
+.contact-card,
+.faq-card {
+  padding: 24px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+}
+
+.compare-grid > div {
+  padding: 16px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.compare-grid > div:last-child { border-right: 0; }
+.compare-grid .head {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold-2);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.compare-grid .label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.contact-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.contact-item strong { display: block; margin-bottom: 2px; }
+.contact-item span { color: var(--muted); font-size: 14px; }
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #eef6ff;
+}
+
+input, textarea, select {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  padding: 14px 15px;
+  font: inherit;
+  outline: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+input::placeholder,
+textarea::placeholder { color: #9db3ca; }
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(244,196,79,0.45);
+  background: rgba(255,255,255,0.08);
+}
+
+textarea { min-height: 132px; resize: vertical; }
+
+.small-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+details {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+}
+
+summary::-webkit-details-marker { display: none; }
+details p {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+footer {
+  padding: 26px 0 90px;
+  color: var(--muted);
+}
+
+.footer-card {
+  padding: 20px 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+}
+
+.floating-whatsapp a {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #25d366, #14b957);
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 20px 45px rgba(37,211,102,0.28);
+  border: 3px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .contact-grid,
+  .plans-wrap,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-grid > div {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .compare-grid > div:last-child { border-bottom: 0; }
+  .hero-list { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
+
+@media (max-width: 640px) {
+  .container { width: min(var(--max), calc(100% - 20px)); }
+  .hero { padding-top: 24px; }
+  .hero-copy,
+  .hero-panel,
+  .feature-card,
+  .plan,
+  .contact-card,
+  .compare-card,
+  .faq-card { padding: 20px; }
+  .topbar-inner { padding: 12px 0; }
+  .cta-row .btn { width: 100%; }
+  .price .value { font-size: 46px; }
+  .floating-whatsapp a { width: 58px; height: 58px; font-size: 27px; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">V</span>
+        <span>
+          VIDA 5.0
+          <small>by NexialBusiness</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#planos">Planos</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-primary" href="#planos">Ver planos</a>
+    </div>
+  </header>  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Formação para projetar sua vida</div>
+          <h1>VIDA <span>5.0</span></h1>
+          <p class="lead">Gestão, economia e engenharia da vida para quem quer tomar decisões melhores, perder menos dinheiro, aumentar sua clareza e aplicar ciência na vida real.</p><div class="hero-list">
+        <div><strong>✓</strong><span>Não é só conteúdo. É uma <strong>formação aplicada</strong> para vida, carreira, dinheiro e saúde.</span></div>
+        <div><strong>✓</strong><span><strong>Sem matemática complexa.</strong> Feito para qualquer pessoa entender.</span></div>
+        <div><strong>✓</strong><span>Existe <strong>opções de parcelamento</strong> para facilitar sua entrada.</span></div>
+        <div><strong>✓</strong><span>Do plano Essencial à aplicação prática com <strong>IA, engenharias, ciências e medicina</strong>.</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#planos">Escolher meu plano</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/5591980144854" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-secondary" href="#contato">Falar por e-mail</a>
+      </div>
+
+      <div class="micro">E-mail para contato: <strong>nexialbusiness@proton.me</strong></div>
+    </div>
+
+    <aside class="hero-panel">
+      <div class="statbox">
+        <h3>Isso não é um curso.</h3>
+        <p>É uma formação para projetar sua vida com uma linguagem clara, aplicada e voltada para resultado real.</p>
+      </div>
+      <div class="statbox">
+        <h3>Método Nexial de Aprendizagem Compactada</h3>
+        <p>Uma organização própria para condensar ideias complexas e traduzir ciência, estratégia e decisão em aplicação prática.</p>
+      </div>
+      <div>
+        <div class="badge-row">
+          <span class="chip">Economia da Vida</span>
+          <span class="chip">Neuroeconomia</span>
+          <span class="chip">Carreira e Dinheiro</span>
+          <span class="chip">Empreendedorismo</span>
+          <span class="chip">Direito Anti-Contenda</span>
+          <span class="chip">IA para vida real</span>
+          <span class="chip">Ciências aplicadas</span>
+          <span class="chip">Medicina aplicada</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Por que o Vida 5.0 chama atenção?</h2>
+    <p class="section-sub">Porque ele não tenta ensinar o mundo de forma fragmentada. Ele conecta vida, decisão, saúde, dinheiro, carreira, empreendedorismo e aplicação prática em um único sistema.</p>
+
+    <div class="grid-3">
+      <article class="feature-card">
+        <div class="icon">🧠</div>
+        <h3>Decisão melhor</h3>
+        <p>Entenda como neuroeconomia, administração da vida e visão estratégica influenciam suas escolhas diárias.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">💸</div>
+        <h3>Dinheiro e carreira</h3>
+        <p>Aprenda a ganhar mais, perder menos e construir clareza sobre carreira, renda e empreendedorismo.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">⚙️</div>
+        <h3>Aplicação real</h3>
+        <p>No plano Pro, você expande para IA, engenharias, ciências e medicina aplicadas à vida real e negócios.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="container">
+    <h2 class="section-title">Escolha o plano mais adequado para sua fase</h2>
+    <p class="section-sub">Você pode entrar pelo Essencial ou já começar no Pro. Os dois foram pensados para serem claros, fortes e coerentes com o que você quer construir.</p>
+
+    <div class="plans-wrap">
+      <article class="plan">
+        <span class="plan-tag">Plano Essencial</span>
+        <h3>Vida 5.0 Essencial</h3>
+        <p class="top">Base sólida para entender sua vida, seu dinheiro, suas decisões e seus próximos movimentos.</p>
+        <div class="price">
+          <span class="currency">R$</span>
+          <span class="value">397</span>
+        </div>
+        <span class="parcelamento">Opções de parcelamento disponíveis</span>
+
+        <div class="subtitle">Você recebe</div>
+        <ul>
+          <li><span>✓</span><span>Acesso completo ao Plano Essencial</span></li>
+          <li><span>✓</span><span>Economia da Vida</span></li>
+          <li><span>✓</span><span>Neuroeconomia e Decisões</span></li>
+          <li><span>✓</span><span>Administração da Vida</span></li>
+          <li><span>✓</span><span>Carreira e Dinheiro</span></li>
+          <li><span>✓</span><span>Empreendedorismo</span></li>
+          <li><span>✓</span><span>Economia das Doenças</span></li>
+          <li><span>✓</span><span>Direito Anti-Contenda (introdução)</span></li>
+          <li><span>✓</span><span>Certificado</span></li>
+        </ul>
+
+        <a class="btn btn-secondary" href="https://wa.me/5591980144854?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Vida%205.0%20Essencial." target="_blank" rel="noopener">Quero o Essencial</a>
+      </article>
+
+      <article class="plan highlight">
+        <span class="plan-tag">Plano Pro</span>
+        <h3>Vida 5.0 Pro</h3>
+        <p class="top">Para quem quer ir além da compreensão e entrar na camada de aplicação real com ciência, tecnologia e empreendedorismo.</p>
+        <div class="price">
+          <span class="currency">R$</span>
+          <span class="value">997</span>
+        </div>
+        <span class="parcelamento">Opções de parcelamento disponíveis</span>
+
+        <div class="subtitle">Você recebe</div>
+        <ul>
+          <li><span>✓</span><span>Tudo do Essencial</span></li>
+          <li><span>✓</span><span>Trilhas avançadas de aplicação</span></li>
+          <li><span>✓</span><span>IA aplicada à vida real e empreendedorismo</span></li>
+          <li><span>✓</span><span>Engenharias aplicadas à vida real e empreendedorismo</span></li>
+          <li><span>✓</span><span>Medicina aplicada à vida real e empreendedorismo</span></li>
+          <li><span>✓</span><span>Ciências aplicadas à vida real e empreendedorismo</span></li>
+          <li><span>✓</span><span>Certificado</span></li>
+        </ul>
+
+        <a class="btn btn-primary" href="https://wa.me/5591980144854?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Vida%205.0%20Pro." target="_blank" rel="noopener">Quero o Pro</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="conteudo">
+  <div class="container">
+    <h2 class="section-title">O que você vai aprender no Vida 5.0</h2>
+    <p class="section-sub">A estrutura foi desenhada para organizar vida, decisão, dinheiro e aplicação prática com uma lógica clara e progressiva.</p>
+
+    <div class="grid-3">
+      <article class="feature-card">
+        <div class="icon">📘</div>
+        <h3>Base da vida real</h3>
+        <p>Economia da vida, administração da vida, carreira, dinheiro, empreendedorismo e decisões melhores.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">🩺</div>
+        <h3>Saúde e custo futuro</h3>
+        <p>Economia das doenças, impacto das escolhas, perdas previsíveis e organização da vida com mais consciência.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon">🚀</div>
+        <h3>Aplicação avançada</h3>
+        <p>Uso de IA, engenharias, ciências e medicina para gerar clareza, soluções e até novos negócios.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo">
+  <div class="container">
+    <div class="compare-card">
+      <h2 class="section-title">Comparativo rápido</h2>
+      <p class="section-sub">Entenda a diferença central entre os dois planos de forma simples.</p>
+
+      <div class="compare-grid">
+        <div>
+          <div class="head">Critério</div>
+          <div class="label">Foco principal</div>
+          <div class="label" style="margin-top:12px;">Objetivo</div>
+          <div class="label" style="margin-top:12px;">Para quem faz sentido</div>
+          <div class="label" style="margin-top:12px;">Preço</div>
+        </div>
+        <div>
+          <div class="head">Essencial</div>
+          <div>Base para organizar vida, dinheiro, carreira e decisão.</div>
+          <div style="margin-top:12px;">Entender e corrigir erros que travam sua vida.</div>
+          <div style="margin-top:12px;">Quem quer começar com clareza e estrutura.</div>
+          <div style="margin-top:12px;"><strong>R$397</strong></div>
+        </div>
+        <div>
+          <div class="head">Pro</div>
+          <div>Aplicação prática com IA, engenharias, ciências e medicina.</div>
+          <div style="margin-top:12px;">Aplicar conhecimento na vida real e em negócios.</div>
+          <div style="margin-top:12px;">Quem quer profundidade, aplicação e vantagem prática.</div>
+          <div style="margin-top:12px;"><strong>R$997</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container contact-grid">
+    <div class="contact-card">
+      <h2 class="section-title">Fale com a equipe</h2>
+      <p class="section-sub">Use o formulário para tirar dúvidas ou clique no WhatsApp para um atendimento mais rápido.</p>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <div>📱</div>
+          <div>
+            <strong>WhatsApp</strong>
+            <span>(91) 98014-4854</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div>✉️</div>
+          <div>
+            <strong>E-mail</strong>
+            <span>nexialbusiness@proton.me</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div>🧭</div>
+          <div>
+            <strong>Mensagem central</strong>
+            <span>Isso não é um curso. É uma formação para projetar sua vida.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <form action="mailto:nexialbusiness@proton.me" method="post" enctype="text/plain">
+        <div class="field-row">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+          </div>
+          <div>
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="text" placeholder="(91) 90000-0000" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@email.com" required />
+          </div>
+          <div>
+            <label for="plano">Plano de interesse</label>
+            <select id="plano" name="plano">
+              <option>Vida 5.0 Essencial</option>
+              <option>Vida 5.0 Pro</option>
+              <option>Ainda estou decidindo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Escreva sua dúvida ou diga o que você quer construir com o Vida 5.0."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Enviar contato</button>
+        <div class="small-note">Ao enviar, você demonstra interesse na formação e a equipe poderá responder por e-mail ou WhatsApp.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="faq-card">
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <div class="faq-list">
+        <details>
+          <summary>O Vida 5.0 é para quem?</summary>
+          <p>Para quem quer tomar decisões melhores, organizar vida, carreira, dinheiro e abrir uma visão mais estratégica sobre saúde, ciência e aplicação prática.</p>
+        </details>
+        <details>
+          <summary>Preciso ter formação técnica?</summary>
+          <p>Não. A proposta foi desenhada para qualquer pessoa entender, sem matemática complexa e sem linguagem travada.</p>
+        </details>
+        <details>
+          <summary>Existe parcelamento?</summary>
+          <p>Sim. Existem opções de parcelamento. Os detalhes podem ser enviados no atendimento pelo WhatsApp ou por e-mail.</p>
+        </details>
+        <details>
+          <summary>Qual a diferença principal entre Essencial e Pro?</summary>
+          <p>O Essencial organiza sua base de vida, decisão e dinheiro. O Pro adiciona trilhas de aplicação com IA, engenharias, medicina e ciências voltadas à vida real e ao empreendedorismo.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container footer-card">
+      <div>
+        <strong>Vida 5.0</strong><br />
+        Formação para projetar sua vida com clareza, ciência e aplicação prática.
+      </div>
+      <div>
+        WhatsApp: (91) 98014-4854<br />
+        E-mail: nexialbusiness@proton.me
+      </div>
+    </div>
+  </footer>  <div class="floating-whatsapp">
+    <a href="https://wa.me/5591980144854" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">✆</a>
+  </div>
+</body>
+</html>
